@@ -34,7 +34,7 @@ def process_request(user_prompt: str):
     # 3. Execução Controlada na API do Gemini
     try:
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.8-flash",
             contents=clean_prompt,
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM_POLICY,
@@ -49,7 +49,7 @@ def process_request(user_prompt: str):
         latency_ms = round((time.time() - start_time) * 1000, 2)
 
         log_event("LLM_INFERENCE", "APPROVED", {
-            "model": "gemini-2.5-flash",
+            "model": "gemini-3.8-flash",
             "pii_masked_input": pii_found,
             "pii_masked_output": output_pii,
             "latency_ms": latency_ms
